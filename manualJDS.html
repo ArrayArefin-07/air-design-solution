@@ -29,45 +29,28 @@
             --teal-light: #34d399;
         }
 
-        /* Custom Cursor */
+        /* Custom Cursor - Simplified */
         .cursor {
-            position: fixed;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: var(--primary);
-            pointer-events: none;
-            mix-blend-mode: difference;
-            z-index: 9999;
-            transition: transform 0.2s;
-        }
-
-        .cursor-follower {
             position: fixed;
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            border: 2px solid rgba(14, 165, 233, 0.5);
+            border: 2px solid var(--primary);
             pointer-events: none;
-            z-index: 9998;
-            transition: all 0.6s ease;
+            z-index: 9999;
+            transition: all 0.15s ease;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        /* Smoke Particles */
-        .smoke {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9997;
-            opacity: 0;
-        }
-
-        .smoke-particle {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.7);
+        .cursor::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
             border-radius: 50%;
-            filter: blur(2px);
         }
 
         body {
@@ -852,8 +835,6 @@
 <body>
     <!-- Custom Cursor -->
     <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-    <div class="smoke"></div>
 
     <!-- Promo Banner -->
     <div class="promo-banner">
@@ -869,14 +850,14 @@
             </a>
             
             <ul class="nav-menu">
-                <li><a href="#" class="active">Manual JDS</a></li>
-                <li><a href="#">Manual JS</a></li>
-                <li><a href="#">Radiant design</a></li>
-                <li><a href="#">Rescheck</a></li>
-                <li><a href="#">Plumbing</a></li>
-                <li><a href="#">Electrical</a></li>
-                <li><a href="#">Architecture</a></li>
-                <li><a href="#">Material Takeoff</a></li>
+                <li><a href="manualJDS.html" class="active">Manual JDS</a></li>
+                <li><a href="manualJS.html">Manual JS</a></li>
+                <li><a href="radiantDesign.html">Radiant design</a></li>
+                <li><a href="rescheck.html">Rescheck</a></li>
+                <li><a href="plumbingDesign.html">Plumbing</a></li>
+                <li><a href="electrical.html">Electrical</a></li>
+                <li><a href="architecture.html">Architecture</a></li>
+                <li><a href="materialTakeoff.html">Material Takeoff</a></li>
             </ul>
             
             <div class="nav-actions">
@@ -1128,14 +1109,14 @@
                 <div class="footer-column">
                     <h3>Our Services</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Manual JDS Calculations</a></li>
-                        <li><a href="#">Manual J and Manual S</a></li>
-                        <li><a href="#">Radiant Design</a></li>
-                        <li><a href="#">Rescheck</a></li>
-                        <li><a href="#">Plumbing Design</a></li>
-                        <li><a href="#">Electrical Design</a></li>
-                        <li><a href="#">Architectural Design</a></li>
-                        <li><a href="#">Material Takeoff</a></li>
+                        <li><a href="manualJDS.html">Manual JDS Calculations</a></li>
+                        <li><a href="manualJS.html">Manual J and Manual S</a></li>
+                        <li><a href="radiantDesign.html">Radiant Design</a></li>
+                        <li><a href="rescheck.html">Rescheck</a></li>
+                        <li><a href="plumbingDesign.html">Plumbing Design</a></li>
+                        <li><a href="electrical.html">Electrical Design</a></li>
+                        <li><a href="architecture.html">Architectural Design</a></li>
+                        <li><a href="materialTakeoff.html">Material Takeoff</a></li>
                     </ul>
                 </div>
                 
@@ -1161,73 +1142,19 @@
             </div>
             
             <div class="copyright">
-                <p>&copy; 2023 Air Design Solution. All Rights Reserved.</p>
+                <p>&copy; 2025 Air Design Solution. All Rights Reserved | Powerd by Techghiant pro | Developed by Talha & Asif</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Custom Cursor
+        // Custom Cursor - Simplified
         const cursor = document.querySelector('.cursor');
-        const cursorFollower = document.querySelector('.cursor-follower');
 
         document.addEventListener('mousemove', (e) => {
             cursor.style.left = e.clientX + 'px';
             cursor.style.top = e.clientY + 'px';
-            
-            setTimeout(() => {
-                cursorFollower.style.left = e.clientX + 'px';
-                cursorFollower.style.top = e.clientY + 'px';
-            }, 100);
         });
-
-        document.addEventListener('mousedown', () => {
-            cursor.style.transform = 'scale(0.8)';
-            cursorFollower.style.transform = 'scale(1.2)';
-        });
-
-        document.addEventListener('mouseup', () => {
-            cursor.style.transform = 'scale(1)';
-            cursorFollower.style.transform = 'scale(1)';
-        });
-
-        // Smoke Effect on Click
-        document.addEventListener('click', (e) => {
-            createSmokeEffect(e.clientX, e.clientY);
-        });
-
-        function createSmokeEffect(x, y) {
-            const smoke = document.querySelector('.smoke');
-            const particles = 15;
-            
-            for (let i = 0; i < particles; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('smoke-particle');
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-                
-                const angle = Math.random() * Math.PI * 2;
-                const distance = 30 + Math.random() * 50;
-                const size = 3 + Math.random() * 5;
-                
-                particle.style.width = size + 'px';
-                particle.style.height = size + 'px';
-                
-                smoke.appendChild(particle);
-                
-                const animation = particle.animate([
-                    { transform: `translate(0, 0)`, opacity: 1 },
-                    { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`, opacity: 0 }
-                ], {
-                    duration: 800 + Math.random() * 400,
-                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
-                });
-                
-                animation.onfinish = () => {
-                    particle.remove();
-                };
-            }
-        }
 
         // FAQ Accordion
         document.addEventListener('DOMContentLoaded', function() {
