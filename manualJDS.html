@@ -29,45 +29,27 @@
             --teal-light: #34d399;
         }
 
-        /* Custom Cursor */
+        /* Custom Cursor - single big circle with pointer inside */
         .cursor {
             position: fixed;
-            width: 20px;
-            height: 20px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            background: var(--primary);
+            border: 2px solid var(--primary);
+            background: rgba(14, 165, 233, 0.1);
             pointer-events: none;
-            mix-blend-mode: difference;
             z-index: 9999;
-            transition: transform 0.2s;
+            transition: transform 0.15s;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .cursor-follower {
-            position: fixed;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 2px solid rgba(14, 165, 233, 0.5);
-            pointer-events: none;
-            z-index: 9998;
-            transition: all 0.6s ease;
-        }
-
-        /* Smoke Particles */
-        .smoke {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9997;
-            opacity: 0;
-        }
-
-        .smoke-particle {
-            position: absolute;
-            width: 8px;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.7);
-            border-radius: 50%;
-            filter: blur(2px);
+        .cursor i {
+            color: var(--primary);
+            font-size: 18px;
+            line-height: 1;
         }
 
         body {
@@ -851,9 +833,7 @@
 </head>
 <body>
     <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-    <div class="smoke"></div>
+    <div class="cursor"><i class="fa-solid fa-arrow-pointer"></i></div>
 
     <!-- Promo Banner -->
     <div class="promo-banner">
@@ -1167,67 +1147,21 @@
     </footer>
 
     <script>
-        // Custom Cursor
+        // Custom Cursor (single element)
         const cursor = document.querySelector('.cursor');
-        const cursorFollower = document.querySelector('.cursor-follower');
 
         document.addEventListener('mousemove', (e) => {
             cursor.style.left = e.clientX + 'px';
             cursor.style.top = e.clientY + 'px';
-            
-            setTimeout(() => {
-                cursorFollower.style.left = e.clientX + 'px';
-                cursorFollower.style.top = e.clientY + 'px';
-            }, 100);
         });
 
         document.addEventListener('mousedown', () => {
-            cursor.style.transform = 'scale(0.8)';
-            cursorFollower.style.transform = 'scale(1.2)';
+            cursor.style.transform = 'translate(-50%, -50%) scale(0.9)';
         });
 
         document.addEventListener('mouseup', () => {
-            cursor.style.transform = 'scale(1)';
-            cursorFollower.style.transform = 'scale(1)';
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
         });
-
-        // Smoke Effect on Click
-        document.addEventListener('click', (e) => {
-            createSmokeEffect(e.clientX, e.clientY);
-        });
-
-        function createSmokeEffect(x, y) {
-            const smoke = document.querySelector('.smoke');
-            const particles = 15;
-            
-            for (let i = 0; i < particles; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('smoke-particle');
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-                
-                const angle = Math.random() * Math.PI * 2;
-                const distance = 30 + Math.random() * 50;
-                const size = 3 + Math.random() * 5;
-                
-                particle.style.width = size + 'px';
-                particle.style.height = size + 'px';
-                
-                smoke.appendChild(particle);
-                
-                const animation = particle.animate([
-                    { transform: `translate(0, 0)`, opacity: 1 },
-                    { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`, opacity: 0 }
-                ], {
-                    duration: 800 + Math.random() * 400,
-                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
-                });
-                
-                animation.onfinish = () => {
-                    particle.remove();
-                };
-            }
-        }
 
         // FAQ Accordion
         document.addEventListener('DOMContentLoaded', function() {
